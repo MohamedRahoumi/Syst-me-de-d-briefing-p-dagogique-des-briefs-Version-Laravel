@@ -1,0 +1,61 @@
+services:
+    app:
+        build:
+            context: .
+            args:
+                user: laravel
+                uid: 1000
+        image: sim-l-app
+        container_name: sim-l-app
+        restart: unless-stopped
+        working_dir: /var/www
+        volumes:
+            - ./:/var/www
+            - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+        networks:
+            - sim-l
+
+    web:
+        image: nginx:alpine
+        container_name: sim-l-nginx
+        restart: unless-stopped
+        ports:
+            - "8000:80"
+        volumes:
+            - ./:/var/www
+            - ./docker/nginx/conf.d:/etc/nginx/conf.d/
+        networks:
+            - sim-l
+
+    db:
+        image: postgres:15-alpine
+        container_name: sim-l-postgres
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${DB_DATABASE:-laravel}
+            POSTGRES_USER: ${DB_USERNAME:-root}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:-root}
+        ports:
+            - "5432:5432"
+        volumes:
+            - db-data:/var/lib/postgresql/data
+        networks:
+            - sim-l
+
+    pgadmin:
+        image: dpage/pgadmin4
+        container_name: sim-l-pgadmin
+        environment:
+            PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@admin.com}
+            PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-root}
+        ports:
+            - "5050:80"
+        networks:
+            - sim-l
+
+networks:
+    sim-l:
+        driver: bridge
+
+volumes:
+    db-data:

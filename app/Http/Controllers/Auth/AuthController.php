@@ -22,19 +22,16 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
-
             $user = Auth::user();
 
-            // Redirect based on role
             if ($user->isAdmin()) {
                 return redirect()->intended('/admin/dashboard');
             } elseif ($user->isTeacher()) {
                 return redirect()->intended('/teacher/dashboard');
             } else {
-                return redirect()->intended('/learner/dashboard');
+                return redirect()->intended('/student/dashboard');
             }
         }
-
         return back()->withErrors([
             'email' => 'Les informations d\'identification fournies ne correspondent pas à nos enregistrements.',
         ])->onlyInput('email');

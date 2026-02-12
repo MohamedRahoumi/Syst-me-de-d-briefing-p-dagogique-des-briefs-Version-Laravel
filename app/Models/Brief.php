@@ -32,4 +32,9 @@ class Brief extends Model
     {
         return $this->hasMany(Evaluation::class);
     }
+
+    public function deliveries()
+    {
+        return $this->hasMany(Delivery::class);
+    }
 }

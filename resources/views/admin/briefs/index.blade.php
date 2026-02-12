@@ -4,15 +4,10 @@
 @section('header', 'Briefs')
 
 @section('content')
-<div class="flex justify-between items-center mb-6">
     <div>
         <h2 class="text-lg font-medium text-slate-800">Catalogue des Briefs</h2>
         <p class="text-slate-500 text-sm">Gérez les projets et l'auto-positionnement</p>
     </div>
-    <a href="{{ route('admin.briefs.create') }}" class="group inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-xl hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
-        <svg class="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-        Nouveau brief
-    </a>
 </div>
 
 <div class="glass-panel rounded-2xl overflow-hidden shadow-lg">

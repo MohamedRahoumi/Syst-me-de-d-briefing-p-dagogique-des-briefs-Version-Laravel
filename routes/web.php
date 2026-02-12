@@ -23,5 +23,20 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('classes', ClassController::class)->parameters(['classes' => 'class']);
     Route::resource('sprints', SprintController::class);
     Route::resource('competences', CompetenceController::class);
-    Route::resource('briefs', BriefController::class);
+    Route::resource('briefs', BriefController::class)->except(['create', 'store', 'show']);
 });
+
+Route::middleware(['auth', 'role:teacher'])->prefix('teacher')->name('teacher.')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\Teacher\DashboardController::class, 'index'])->name('dashboard');
+    Route::resource('briefs', \App\Http\Controllers\Teacher\BriefController::class);
+    Route::get('/briefs/{brief}/evaluate/{learner}', [\App\Http\Controllers\Teacher\EvaluationController::class, 'create'])->name('briefs.evaluate');
+    Route::post('/briefs/{brief}/evaluate/{learner}', [\App\Http\Controllers\Teacher\EvaluationController::class, 'store'])->name('briefs.store_evaluation');
+});
+
+Route::middleware(['auth', 'role:learner'])->prefix('student')->name('student.')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\Student\BriefController::class, 'index'])->name('dashboard'); 
+    Route::get('/briefs', [\App\Http\Controllers\Student\BriefController::class, 'index'])->name('briefs.index');
+    Route::get('/briefs/{brief}', [\App\Http\Controllers\Student\BriefController::class, 'show'])->name('briefs.show');
+    Route::post('/briefs/{brief}/submit', [\App\Http\Controllers\Student\BriefController::class, 'store'])->name('briefs.submit');
+});
+

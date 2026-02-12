@@ -16,7 +16,6 @@ class Sprint extends Model
         'order',
     ];
 
-    // Relationships
     public function class()
     {
         return $this->belongsTo(ClassModel::class, 'class_id');

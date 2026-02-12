@@ -14,7 +14,6 @@ class Competence extends Model
         'label',
     ];
 
-    // Relationships
     public function briefs()
     {
         return $this->belongsToMany(Brief::class, 'brief_competence');
@@ -25,3 +24,4 @@ class Competence extends Model
         return $this->hasMany(Evaluation::class);
     }
 }
+

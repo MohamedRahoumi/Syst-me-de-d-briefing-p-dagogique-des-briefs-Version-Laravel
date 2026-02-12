@@ -96,7 +96,7 @@
             <!-- Logo -->
             <div class="flex items-center justify-center h-20 px-6 border-b border-indigo-50/50">
                 <div class="flex items-center space-x-2">
-                    <span class="text-3xl">📚</span>
+                    
                     <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">Sim-L</span>
                 </div>
             </div>

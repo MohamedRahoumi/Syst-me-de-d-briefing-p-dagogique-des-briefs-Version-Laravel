@@ -16,38 +16,9 @@ class BriefController extends Controller
         return view('admin.briefs.index', compact('briefs'));
     }
 
-    public function create()
-    {
-        $sprints = Sprint::with('class')->get();
-        $competences = Competence::all();
-        return view('admin.briefs.create', compact('sprints', 'competences'));
-    }
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'sprint_id' => 'required|exists:sprints,id',
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'estimated_duration' => 'required|integer|min:1',
-            'type' => 'required|in:individual,collective',
-            'competences' => 'required|array|min:1',
-            'competences.*' => 'exists:competences,id',
-        ]);
 
-        $brief = Brief::create([
-            'sprint_id' => $validated['sprint_id'],
-            'title' => $validated['title'],
-            'description' => $validated['description'],
-            'estimated_duration' => $validated['estimated_duration'],
-            'type' => $validated['type'],
-        ]);
 
-        $brief->competences()->attach($validated['competences']);
-
-        return redirect()->route('admin.briefs.index')
-            ->with('success', 'Brief créé avec succès.');
-    }
 
     public function edit(Brief $brief)
     {
